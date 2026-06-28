@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Grade 5 Science Quiz | مراجعة علوم الصف الخامس</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Inter:wght@400;500;600;700&display=swap');
+
+  :root {
+    --green:   #1a7a4a;
+    --green-lt:#e8f5ee;
+    --green-md:#2eab6b;
+    --red:     #c0392b;
+    --red-lt:  #fdecea;
+    --gold:    #d4a017;
+    --navy:    #0d2137;
+    --sky:     #1a6fa0;
+    --sky-lt:  #e6f2fa;
+    --bg:      #f2f6fa;
+    --card:    #ffffff;
+    --border:  #d0dce8;
+    --text:    #1a2533;
+    --muted:   #5c7089;
+    --divider: #c5d5e8;
+    --radius:  12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Cairo', 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    direction: rtl;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--sky) 100%);
+    color: #fff;
+    padding: 28px 24px 22px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .header-inner { position: relative; max-width: 900px; margin: 0 auto; }
+  header .school { font-size: 13px; opacity: .75; letter-spacing: 1px; margin-bottom: 6px; }
+  header h1 { font-size: clamp(18px,3.5vw,26px); font-weight: 900; line-height: 1.4; }
+  header .sub { font-size: 13px; opacity: .85; margin-top: 6px; }
+  .badge-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .badge {
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 12px; font-weight: 600;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-wrap {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 11px 20px;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  }
+  .progress-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+  .progress-bar { background: var(--border); border-radius: 6px; height: 8px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--green-md), var(--sky)); border-radius: 6px; transition: width .4s ease; width: 0%; }
+
+  /* ── MAIN ── */
+  main { max-width: 920px; margin: 0 auto; padding: 22px 14px 80px; }
+
+  /* ── LESSON LABEL ── */
+  .lesson-label {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--navy);
+    color: #fff;
+    border-radius: 10px 10px 0 0;
+    padding: 10px 16px;
+    margin-top: 30px;
+  }
+  .lesson-label .num {
+    background: var(--gold);
+    color: var(--navy);
+    border-radius: 50%;
+    width: 26px; height: 26px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 900;
+  }
+  /* Arabic lesson name — right side */
+  .lesson-label .l-ar { font-size: 13px; font-weight: 700; }
+  /* English lesson name — pushed to left */
+  .lesson-label .l-en {
+    font-size: 11px; opacity: .72; font-family: 'Inter', sans-serif;
+    margin-right: auto;           /* RTL: pushes to left edge */
+    direction: ltr;
+  }
+
+  /* ── QUESTION CARD ── */
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: none;
+    padding: 16px 18px 14px;
+  }
+  .q-card + .q-card { border-top: 1px solid var(--border); }
+  .q-card:last-child { border-radius: 0 0 10px 10px; border-bottom: 1px solid var(--border); }
+
+  .q-num { font-size: 11px; font-weight: 700; color: var(--sky); margin-bottom: 8px; }
+
+  /* ── SIDE-BY-SIDE QUESTION TEXT ── */
+  .q-bilingual {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    gap: 0;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .q-half {
+    padding: 11px 14px;
+  }
+  .q-half.ar-half {
+    direction: rtl; text-align: right;
+    background: #f7fafd;
+  }
+  .q-half.en-half {
+    direction: ltr; text-align: left;
+    background: #fff;
+  }
+  .q-half .lang-tag {
+    font-size: 9px; font-weight: 800; letter-spacing: 1px;
+    text-transform: uppercase; opacity: .5; margin-bottom: 4px;
+    display: block;
+  }
+  .q-half .q-text {
+    font-size: 14px; font-weight: 700; line-height: 1.55;
+  }
+  .q-half.ar-half .q-text { font-family: 'Cairo', sans-serif; }
+  .q-half.en-half .q-text { font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; }
+  .q-divider { width: 1px; background: var(--divider); }
+
+  /* ── OPTIONS ── */
+  .options { display: grid; gap: 7px; }
+
+  .opt {
+    display: grid;
+    grid-template-columns: 28px 1fr 1px 1fr;
+    align-items: stretch;
+    background: var(--bg);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+    text-align: right;
+    user-select: none;
+    width: 100%;
+  }
+  .opt:hover:not(.disabled) { border-color: var(--sky); background: var(--sky-lt); }
+
+  /* letter bubble */
+  .opt .bubble {
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 800;
+    background: var(--border);
+    color: var(--muted);
+    transition: all .15s;
+    padding: 10px 0;
+    flex-shrink: 0;
+  }
+
+  /* Arabic option cell */
+  .opt .opt-ar-cell {
+    padding: 9px 12px;
+    direction: rtl; text-align: right;
+    font-family: 'Cairo', sans-serif;
+    font-size: 13.5px; font-weight: 600;
+    line-height: 1.4;
+    display: flex; align-items: center;
+    background: transparent;
+  }
+
+  /* vertical divider inside option */
+  .opt .opt-divider { background: var(--divider); width: 1px; }
+
+  /* English option cell */
+  .opt .opt-en-cell {
+    padding: 9px 12px;
+    direction: ltr; text-align: left;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px; font-weight: 500;
+    color: var(--muted);
+    line-height: 1.4;
+    display: flex; align-items: center;
+    background: rgba(255,255,255,.55);
+  }
+
+  /* ── OPTION STATES ── */
+  .opt.correct { border-color: var(--green-md); }
+  .opt.correct .bubble { background: var(--green); color: #fff; }
+  .opt.correct .opt-ar-cell { background: var(--green-lt); color: var(--green); font-weight: 700; }
+  .opt.correct .opt-en-cell { background: #d4f0e0; color: var(--green); }
+  .opt.correct .opt-divider { background: #9dd9ba; }
+
+  .opt.wrong { border-color: var(--red); }
+  .opt.wrong .bubble { background: var(--red); color: #fff; }
+  .opt.wrong .opt-ar-cell { background: var(--red-lt); color: var(--red); font-weight: 700; }
+  .opt.wrong .opt-en-cell { background: #fde8e6; color: var(--red); }
+  .opt.wrong .opt-divider { background: #f0a8a0; }
+
+  .opt.disabled { cursor: default; }
+
+  .opt.reveal { border-color: var(--green-md); opacity: .75; }
+  .opt.reveal .bubble { background: var(--green); color: #fff; }
+  .opt.reveal .opt-ar-cell { background: var(--green-lt); color: var(--green); }
+  .opt.reveal .opt-en-cell { background: #d4f0e0; color: var(--green); }
+
+  /* ── FEEDBACK ── */
+  .feedback-tag {
+    font-size: 11px; font-weight: 700; margin-top: 9px; padding: 4px 12px;
+    border-radius: 20px; display: inline-block;
+  }
+  .feedback-tag.ok  { background: var(--green-lt); color: var(--green); }
+  .feedback-tag.err { background: var(--red-lt); color: var(--red); }
+
+  /* ── SUBMIT ── */
+  .submit-wrap { text-align: center; margin: 36px 0 0; }
+  #submit-btn {
+    background: linear-gradient(135deg, var(--navy), var(--sky));
+    color: #fff; border: none; border-radius: 50px;
+    padding: 15px 52px; font-size: 17px; font-family: 'Cairo', sans-serif;
+    font-weight: 700; cursor: pointer;
+    box-shadow: 0 4px 18px rgba(13,33,55,.28);
+    transition: opacity .2s, transform .15s;
+  }
+  #submit-btn:hover { opacity: .92; transform: translateY(-1px); }
+  #submit-btn:disabled { opacity: .38; cursor: default; transform: none; }
+  .submit-note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+  /* ── RESULTS ── */
+  #results {
+    display: none; background: var(--card);
+    border: 1px solid var(--border); border-radius: 16px;
+    overflow: hidden; margin-top: 40px;
+  }
+  .result-header {
+    background: linear-gradient(135deg, var(--navy), var(--sky));
+    color: #fff; padding: 28px 24px; text-align: center;
+  }
+  .result-header h2 { font-size: 22px; font-weight: 900; margin-bottom: 6px; }
+  .score-ring {
+    width: 110px; height: 110px; border-radius: 50%;
+    border: 6px solid rgba(255,255,255,.3);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    margin: 14px auto 0; background: rgba(255,255,255,.12);
+  }
+  .score-ring .pct { font-size: 30px; font-weight: 900; }
+  .score-ring .lbl { font-size: 11px; opacity: .8; }
+  .result-body { padding: 24px; }
+  .result-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 20px; }
+  .stat-box { background: var(--bg); border-radius: 10px; padding: 14px 10px; text-align: center; }
+  .stat-box .val { font-size: 24px; font-weight: 900; }
+  .stat-box .val.g { color: var(--green); }
+  .stat-box .val.r { color: var(--red); }
+  .stat-box .val.b { color: var(--sky); }
+  .stat-box .key { font-size: 11px; color: var(--muted); margin-top: 4px; font-weight: 600; }
+  .medal { font-size: 40px; display: block; margin: 0 auto 8px; text-align: center; }
+  .grade-msg { text-align: center; font-size: 15px; font-weight: 700; margin-bottom: 18px; }
+  .breakdown-title { font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 10px; }
+  .breakdown-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 12px; }
+  .breakdown-row .lname { width: 160px; flex-shrink: 0; }
+  .breakdown-bar-wrap { flex: 1; background: var(--border); border-radius: 4px; height: 10px; overflow: hidden; }
+  .breakdown-bar { height: 100%; border-radius: 4px; transition: width .8s ease; }
+  .breakdown-row .bscore { width: 40px; text-align: left; font-weight: 700; font-size: 11px; color: var(--muted); }
+
+  #retry-btn {
+    display: block; margin: 22px auto 0;
+    background: var(--navy); color: #fff; border: none; border-radius: 50px;
+    padding: 12px 40px; font-size: 15px; font-family: 'Cairo', sans-serif;
+    font-weight: 700; cursor: pointer;
+  }
+  #retry-btn:hover { opacity: .88; }
+
+  @media(max-width: 580px) {
+    .q-bilingual { grid-template-columns: 1fr; }
+    .q-divider { height: 1px; width: 100%; }
+    .opt { grid-template-columns: 26px 1fr; }
+    .opt .opt-divider { display: none; }
+    .opt .opt-en-cell { display: none; }
+    .opt .opt-ar-cell { font-size: 13px; }
+    .q-half.en-half { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="school">مدرسة نعمة ح٣ ذكور | Neima C3 Boys School — وزارة التربية والتعليم</div>
+    <h1>
+      اختبار مراجعة علوم الصف الخامس
+      <span style="display:block;font-size:.58em;font-weight:600;opacity:.88;margin-top:4px">Grade 5 Science Revision Quiz</span>
+    </h1>
+    <div class="sub">الفصل الدراسي الثالث — Term 3</div>
+    <div class="badge-row">
+      <span class="badge">📝 40 سؤال / Questions</span>
+      <span class="badge">🌿 بيئة · أرض · نبات</span>
+      <span class="badge">ثنائي اللغة Bilingual</span>
+    </div>
+  </div>
+</header>
+
+<div class="progress-wrap">
+  <div class="progress-meta">
+    <span id="prog-text">0 / 40 أُجيب عليه</span>
+    <span id="prog-pct">0%</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+</div>
+
+<main id="quiz-main">
+  <div class="submit-wrap">
+    <button id="submit-btn" disabled>✅ إرسال الإجابات — Submit Answers</button>
+    <div class="submit-note">أجب على جميع الأسئلة أولاً | Answer all questions first</div>
+  </div>
+</main>
+
+<div id="results">
+  <div class="result-header">
+    <h2>نتيجة الاختبار — Quiz Result</h2>
+    <div class="score-ring">
+      <span class="pct" id="r-pct">0%</span>
+      <span class="lbl">النتيجة</span>
+    </div>
+  </div>
+  <div class="result-body">
+    <span class="medal" id="r-medal">🏅</span>
+    <div class="grade-msg" id="r-msg"></div>
+    <div class="result-grid">
+      <div class="stat-box"><div class="val g" id="r-correct">0</div><div class="key">✓ صحيح / Correct</div></div>
+      <div class="stat-box"><div class="val r" id="r-wrong">0</div><div class="key">✗ خطأ / Wrong</div></div>
+      <div class="stat-box"><div class="val b" id="r-total">40</div><div class="key">📋 المجموع / Total</div></div>
+    </div>
+    <div class="breakdown-title">الأداء حسب الدرس — Performance by Lesson</div>
+    <div id="breakdown"></div>
+    <button id="retry-btn">🔄 إعادة الاختبار — Retry Quiz</button>
+  </div>
+</div>
+
+<script>
+const questions = [
+/* ══ L1 Ecosystems ══ */
+{ lesson:"الدرس ١ — النظم البيئية", lessonEn:"Lesson 1 — Ecosystems",
+  ar:"ما العامل الحيوي في النظام البيئي؟",
+  en:"Which of the following is a biotic factor in an ecosystem?",
+  opts:[{ar:"الماء",en:"Water"},{ar:"الهواء",en:"Air"},{ar:"الضفادع",en:"Frogs"},{ar:"التربة",en:"Soil"}], ans:2 },
+
+{ lesson:"الدرس ١ — النظم البيئية", lessonEn:"Lesson 1 — Ecosystems",
+  ar:"أيٌّ مما يلي هو عامل لاحيوي في النظام البيئي؟",
+  en:"Which of the following is an abiotic factor in an ecosystem?",
+  opts:[{ar:"النباتات",en:"Plants"},{ar:"الأسماك",en:"Fish"},{ar:"الضوء",en:"Light"},{ar:"الديدان",en:"Worms"}], ans:2 },
+
+{ lesson:"الدرس ١ — النظم البيئية", lessonEn:"Lesson 1 — Ecosystems",
+  ar:"المكان الذي يعيش فيه الكائن الحي ويحصل على احتياجاته منه يُسمى:",
+  en:"The place where an organism lives and gets what it needs is called its:",
+  opts:[{ar:"المنافسة",en:"Competition"},{ar:"المسكن (الموطن)",en:"Habitat"},{ar:"الدور البيئي",en:"Niche"},{ar:"النظام البيئي",en:"Ecosystem"}], ans:1 },
+
+{ lesson:"الدرس ١ — النظم البيئية", lessonEn:"Lesson 1 — Ecosystems",
+  ar:"دور الكائن الحي ووظيفته في النظام البيئي يُسمى:",
+  en:"The role or job of an organism in its ecosystem is called its:",
+  opts:[{ar:"الموطن",en:"Habitat"},{ar:"العامل الحيوي",en:"Biotic factor"},{ar:"الدور البيئي (النيش)",en:"Niche"},{ar:"التحلل",en:"Decomposition"}], ans:2 },
+
+/* ══ L2 Roles ══ */
+{ lesson:"الدرس ٢ — الأدوار في النظام البيئي", lessonEn:"Lesson 2 — Roles in Ecosystems",
+  ar:"الكائنات الحية التي تستطيع صنع غذائها بنفسها تُسمى:",
+  en:"Organisms that can make their own food are called:",
+  opts:[{ar:"المستهلكون",en:"Consumers"},{ar:"المنتجون",en:"Producers"},{ar:"المحللون",en:"Decomposers"},{ar:"المفترسون",en:"Predators"}], ans:1 },
+
+{ lesson:"الدرس ٢ — الأدوار في النظام البيئي", lessonEn:"Lesson 2 — Roles in Ecosystems",
+  ar:"الحيوان الذي يأكل النباتات فقط يُسمى:",
+  en:"An animal that eats only plants is called a:",
+  opts:[{ar:"لاحم",en:"Carnivore"},{ar:"كلّي الأكل",en:"Omnivore"},{ar:"عاشب",en:"Herbivore"},{ar:"مفترس",en:"Predator"}], ans:2 },
+
+{ lesson:"الدرس ٢ — الأدوار في النظام البيئي", lessonEn:"Lesson 2 — Roles in Ecosystems",
+  ar:"لماذا تُعدّ المفترسات مهمة في النظام البيئي؟",
+  en:"Why are predators important in an ecosystem?",
+  opts:[{ar:"لأنها تصنع الغذاء",en:"They make food"},{ar:"لأنها تُحلّل المواد الميتة",en:"They decompose dead matter"},{ar:"لأنها تُساعد في التحكم في أعداد الفريسة",en:"They help control prey populations"},{ar:"لأنها تعيش في الماء",en:"They live in water"}], ans:2 },
+
+{ lesson:"الدرس ٢ — الأدوار في النظام البيئي", lessonEn:"Lesson 2 — Roles in Ecosystems",
+  ar:"الكائن الحي الذي يُصاد من قِبَل كائن آخر يُسمى:",
+  en:"An organism that is hunted by another organism is called:",
+  opts:[{ar:"مفترساً",en:"A predator"},{ar:"منتِجاً",en:"A producer"},{ar:"فريسةً",en:"Prey"},{ar:"مستهلِكاً",en:"A consumer"}], ans:2 },
+
+/* ══ L3 Decomposers ══ */
+{ lesson:"الدرس ٣ — المحللات", lessonEn:"Lesson 3 — Decomposers",
+  ar:"أيٌّ مما يلي يُعدّ من المحللات؟",
+  en:"Which of the following is a decomposer?",
+  opts:[{ar:"الضفدع",en:"Frog"},{ar:"الفطر (المشروم)",en:"Mushroom"},{ar:"البطة",en:"Duck"},{ar:"النبتة",en:"Plant"}], ans:1 },
+
+{ lesson:"الدرس ٣ — المحللات", lessonEn:"Lesson 3 — Decomposers",
+  ar:"ما الفائدة الرئيسية للمحللات في النظام البيئي؟",
+  en:"What is the main benefit of decomposers in an ecosystem?",
+  opts:[{ar:"تصنع الغذاء من الضوء",en:"Make food from light"},{ar:"تعيد المغذيات إلى التربة",en:"Return nutrients to the soil"},{ar:"تصطاد الحيوانات الأخرى",en:"Hunt other animals"},{ar:"تُنتج الأكسجين فقط",en:"Produce oxygen only"}], ans:1 },
+
+{ lesson:"الدرس ٣ — المحللات", lessonEn:"Lesson 3 — Decomposers",
+  ar:"البكتيريا كائنات حية:",
+  en:"Bacteria are organisms that are:",
+  opts:[{ar:"متعددة الخلايا",en:"Multi-celled"},{ar:"أحادية الخلية",en:"Single-celled"},{ar:"نباتات",en:"Plants"},{ar:"من أنواع الفطريات",en:"Types of fungi"}], ans:1 },
+
+{ lesson:"الدرس ٣ — المحللات", lessonEn:"Lesson 3 — Decomposers",
+  ar:"الفطريات لا تستطيع:",
+  en:"Fungi cannot:",
+  opts:[{ar:"التكاثر",en:"Reproduce"},{ar:"تحليل المواد",en:"Decompose matter"},{ar:"صنع غذائها بنفسها",en:"Make their own food"},{ar:"العيش في التربة",en:"Live in soil"}], ans:2 },
+
+/* ══ L4 Invasive ══ */
+{ lesson:"الدرس ٤ — الأنواع الغازية", lessonEn:"Lesson 4 — Invasive Species",
+  ar:"لماذا أُدخل علجوم القصب إلى أستراليا في البداية؟",
+  en:"Why was the cane toad first introduced to Australia?",
+  opts:[{ar:"للتحكم في أعداد الخنافس",en:"To control beetles"},{ar:"كحيوان أليف",en:"As a pet"},{ar:"لإنتاج سُمّ",en:"To produce venom"},{ar:"لأكله",en:"To be eaten"}], ans:0 },
+
+{ lesson:"الدرس ٤ — الأنواع الغازية", lessonEn:"Lesson 4 — Invasive Species",
+  ar:"لماذا أصبحت أعداد علجوم القصب في أستراليا بالملايين؟",
+  en:"Why did the cane toad population in Australia reach millions?",
+  opts:[{ar:"لأن غذاءه وفير جداً",en:"Food was very abundant"},{ar:"لأنه لا توجد له مفترسات طبيعية",en:"It had no natural predators"},{ar:"لأن المناخ جاف",en:"The climate is dry"},{ar:"لأن البشر يحمونه",en:"Humans protect it"}], ans:1 },
+
+{ lesson:"الدرس ٤ — الأنواع الغازية", lessonEn:"Lesson 4 — Invasive Species",
+  ar:"ما الذي يجعل علجوم القصب خطيراً على الحياة البرية الأصلية في أستراليا؟",
+  en:"What makes the cane toad dangerous to native wildlife in Australia?",
+  opts:[{ar:"يصطاد الطيور الكبيرة",en:"It hunts large birds"},{ar:"جلده السامّ وتنافسه مع الأنواع الأصلية",en:"Poisonous skin and competition with native species"},{ar:"يُدمّر التربة",en:"It destroys soil"},{ar:"يمنع سقوط الأمطار",en:"It prevents rainfall"}], ans:1 },
+
+/* ══ L5 Protecting ══ */
+{ lesson:"الدرس ٥ — حماية النباتات والحياة البرية", lessonEn:"Lesson 5 — Protecting Plants & Wildlife",
+  ar:"الكائن الحي الذي اقترب من الانقراض ويحتاج إلى حماية يُسمى:",
+  en:"An organism at risk of dying out that needs protection is called:",
+  opts:[{ar:"منقرضاً",en:"Extinct"},{ar:"مهدداً بالانقراض",en:"Endangered"},{ar:"غازياً",en:"Invasive"},{ar:"مستهلِكاً",en:"A consumer"}], ans:1 },
+
+{ lesson:"الدرس ٥ — حماية النباتات والحياة البرية", lessonEn:"Lesson 5 — Protecting Plants & Wildlife",
+  ar:"إزالة الغابات تضرّ بالحيوانات بشكل رئيسي لأنها:",
+  en:"Deforestation mainly harms animals because it:",
+  opts:[{ar:"ترفع درجة حرارة الماء",en:"Raises water temperature"},{ar:"تُدمّر مواطن الحيوانات",en:"Destroys animal habitats"},{ar:"تُنتج ثاني أكسيد الكربون",en:"Produces carbon dioxide"},{ar:"تزيد الأنواع الغازية",en:"Increases invasive species"}], ans:1 },
+
+{ lesson:"الدرس ٥ — حماية النباتات والحياة البرية", lessonEn:"Lesson 5 — Protecting Plants & Wildlife",
+  ar:"لماذا تُساعد زراعة الأشجار الأصلية في حماية البيئة؟",
+  en:"Why does planting native trees help protect the environment?",
+  opts:[{ar:"تمنع الحيوانات من الدخول",en:"They keep animals out"},{ar:"توفر موطناً مناسباً للحيوانات الأصلية",en:"Provide suitable habitat for native animals"},{ar:"تنمو بسرعة أكبر",en:"They grow faster"},{ar:"تمتص الملوثات الكيميائية",en:"They absorb chemical pollutants"}], ans:1 },
+
+/* ══ L6 Plant Structures ══ */
+{ lesson:"الدرس ٦ — تراكيب النباتات", lessonEn:"Lesson 6 — Plant Structures",
+  ar:"الأنابيب التي تنقل الماء من الجذور إلى الأوراق تُسمى:",
+  en:"The tubes that carry water from roots to leaves are called:",
+  opts:[{ar:"اللحاء (الفلويم)",en:"Phloem"},{ar:"الثغور",en:"Stomata"},{ar:"الخشب (الزايلم)",en:"Xylem"},{ar:"النتح",en:"Transpiration"}], ans:2 },
+
+{ lesson:"الدرس ٦ — تراكيب النباتات", lessonEn:"Lesson 6 — Plant Structures",
+  ar:"الأنابيب التي تنقل السكر من الأوراق إلى بقية النبات تُسمى:",
+  en:"The tubes that carry sugar from leaves to the rest of the plant are called:",
+  opts:[{ar:"الزايلم",en:"Xylem"},{ar:"الثغور",en:"Stomata"},{ar:"اللحاء (الفلويم)",en:"Phloem"},{ar:"الجذور",en:"Roots"}], ans:2 },
+
+{ lesson:"الدرس ٦ — تراكيب النباتات", lessonEn:"Lesson 6 — Plant Structures",
+  ar:"الثغور هي الفتحات الصغيرة في الأوراق التي تسمح بـ:",
+  en:"Stomata are tiny leaf openings that allow:",
+  opts:[{ar:"دخول الماء فقط",en:"Only water to enter"},{ar:"تبادل الغازات (CO₂ وO₂)",en:"Gas exchange (CO₂ and O₂)"},{ar:"امتصاص الضوء",en:"Light absorption"},{ar:"تخزين السكر",en:"Sugar storage"}], ans:1 },
+
+{ lesson:"الدرس ٦ — تراكيب النباتات", lessonEn:"Lesson 6 — Plant Structures",
+  ar:"فقدان الماء عبر ثغور النبات يُسمى:",
+  en:"The loss of water through plant stomata is called:",
+  opts:[{ar:"التبخر",en:"Evaporation"},{ar:"النتح",en:"Transpiration"},{ar:"التحلل",en:"Decomposition"},{ar:"الترسيب",en:"Precipitation"}], ans:1 },
+
+/* ══ L7 Plant Needs ══ */
+{ lesson:"الدرس ٧ — احتياجات النبات", lessonEn:"Lesson 7 — Plant Needs",
+  ar:"النباتات تحتاج لكل ما يلي ما عدا:",
+  en:"Plants need all of the following EXCEPT:",
+  opts:[{ar:"الماء",en:"Water"},{ar:"الهواء",en:"Air"},{ar:"أكل الحيوانات",en:"Eating animals"},{ar:"ضوء الشمس",en:"Sunlight"}], ans:2 },
+
+{ lesson:"الدرس ٧ — احتياجات النبات", lessonEn:"Lesson 7 — Plant Needs",
+  ar:"لماذا تُمثّل الكروم الخشبية في الغابات المطيرة ميزة للنبات؟",
+  en:"Why do woody vines in rainforests give a plant an advantage?",
+  opts:[{ar:"تحمي النبات من الحيوانات",en:"They protect plants from animals"},{ar:"تُمكّن النبات من الوصول إلى ضوء أكثر",en:"They let the plant reach more sunlight at the canopy"},{ar:"تُخزّن الماء",en:"They store water"},{ar:"تمتص المغذيات من التربة",en:"They absorb nutrients from soil"}], ans:1 },
+
+{ lesson:"الدرس ٧ — احتياجات النبات", lessonEn:"Lesson 7 — Plant Needs",
+  ar:"ماذا يحدث إذا نمت نباتات كثيرة جداً بالقرب من بعضها؟",
+  en:"What happens if too many plants grow too close together?",
+  opts:[{ar:"تنمو بشكل أسرع",en:"They grow faster"},{ar:"تتنافس على الماء والضوء والمغذيات",en:"They compete for water, light, and nutrients"},{ar:"تتشارك الطاقة",en:"They share energy"},{ar:"لا يحدث شيء",en:"Nothing happens"}], ans:1 },
+
+/* ══ L8 Climate ══ */
+{ lesson:"الدرس ٨ — المناخ", lessonEn:"Lesson 8 — Climate",
+  ar:"المناخ هو:",
+  en:"Climate is:",
+  opts:[{ar:"حالة الجو في يوم معين",en:"The weather on a specific day"},{ar:"متوسط حالة الطقس في منطقة على مدى فترة طويلة",en:"The average weather of an area over a long period"},{ar:"نوع التربة في منطقة ما",en:"The type of soil in an area"},{ar:"كمية هطول الأمطار في يوم واحد",en:"Rainfall in one day"}], ans:1 },
+
+{ lesson:"الدرس ٨ — المناخ", lessonEn:"Lesson 8 — Climate",
+  ar:"المناطق الأقرب إلى خط الاستواء تتميز عموماً بـ:",
+  en:"Areas closer to the equator generally have:",
+  opts:[{ar:"متوسط درجات حرارة أبرد",en:"Cooler average temperatures"},{ar:"ثلوج دائمة",en:"Permanent snow"},{ar:"متوسط درجات حرارة أدفأ",en:"Warmer average temperatures"},{ar:"مناخ جاف دائماً",en:"Always dry climate"}], ans:2 },
+
+{ lesson:"الدرس ٨ — المناخ", lessonEn:"Lesson 8 — Climate",
+  ar:"الارتفاع عن سطح البحر يُؤثر على المناخ بـ:",
+  en:"Altitude (height above sea level) affects climate by:",
+  opts:[{ar:"جعل المناخ أكثر رطوبة",en:"Making climate more humid"},{ar:"جعل المناخ أبرد كلما زاد الارتفاع",en:"Making climate cooler as altitude increases"},{ar:"زيادة هطول الأمطار",en:"Increasing rainfall"},{ar:"تقليل سرعة الرياح",en:"Reducing wind speed"}], ans:1 },
+
+/* ══ L9 Atmosphere ══ */
+{ lesson:"الدرس ٩ — الغلاف الجوي", lessonEn:"Lesson 9 — Earth's Atmosphere",
+  ar:"الطقس هو:",
+  en:"Weather is:",
+  opts:[{ar:"متوسط درجات الحرارة على مدى سنوات",en:"Average temperatures over many years"},{ar:"حالة الجو في وقت ومكان معين",en:"The condition of the atmosphere at a specific time and place"},{ar:"نوع التربة في المنطقة",en:"The type of soil in an area"},{ar:"ارتفاع الجبال في منطقة ما",en:"The height of mountains in an area"}], ans:1 },
+
+{ lesson:"الدرس ٩ — الغلاف الجوي", lessonEn:"Lesson 9 — Earth's Atmosphere",
+  ar:"أيٌّ مما يلي ليس نوعاً من أنواع التساقط (الهطول)؟",
+  en:"Which of the following is NOT a type of precipitation?",
+  opts:[{ar:"المطر",en:"Rain"},{ar:"الثلج",en:"Snow"},{ar:"الضباب",en:"Fog"},{ar:"البرد الصغير (sleet)",en:"Sleet"}], ans:2 },
+
+{ lesson:"الدرس ٩ — الغلاف الجوي", lessonEn:"Lesson 9 — Earth's Atmosphere",
+  ar:"السحابة الرفية المنبسطة (shelf cloud) تدل على:",
+  en:"A shelf cloud (as shown in textbook diagrams) indicates:",
+  opts:[{ar:"طقس هادئ ومشمس",en:"Calm and sunny weather"},{ar:"اقتراب عاصفة قوية",en:"An approaching strong storm"},{ar:"هطول ثلوج خفيفة",en:"Light snowfall"},{ar:"ارتفاع درجة الحرارة",en:"Rising temperature"}], ans:1 },
+
+/* ══ L10 Air Masses ══ */
+{ lesson:"الدرس ١٠ — كتل الهواء والجبهات الهوائية", lessonEn:"Lesson 10 — Air Masses & Fronts",
+  ar:"كتلة الهواء هي:",
+  en:"An air mass is:",
+  opts:[{ar:"كمية صغيرة من الهواء فوق بحيرة",en:"A small amount of air above a lake"},{ar:"كتلة ضخمة من الهواء لها درجة حرارة ورطوبة موحدة",en:"A large body of air with uniform temperature and humidity"},{ar:"الهواء داخل السحابة فقط",en:"Air inside a cloud only"},{ar:"غاز ثاني أكسيد الكربون في الجو",en:"Carbon dioxide gas in the atmosphere"}], ans:1 },
+
+{ lesson:"الدرس ١٠ — كتل الهواء والجبهات الهوائية", lessonEn:"Lesson 10 — Air Masses & Fronts",
+  ar:"في مخططات الجبهات الهوائية، السهام الحمراء تمثل:",
+  en:"In weather front diagrams, red arrows represent:",
+  opts:[{ar:"حركة الهواء البارد",en:"Cold air movement"},{ar:"حركة الهواء الدافئ",en:"Warm air movement"},{ar:"اتجاه الرياح في طبقات الجو العليا",en:"Upper atmosphere wind direction"},{ar:"هطول الأمطار",en:"Precipitation"}], ans:1 },
+
+{ lesson:"الدرس ١٠ — كتل الهواء والجبهات الهوائية", lessonEn:"Lesson 10 — Air Masses & Fronts",
+  ar:"الجبهة الثابتة (الساكنة) تتشكل عندما:",
+  en:"A stationary front forms when:",
+  opts:[{ar:"تتحرك كتلة الهواء الدافئ بسرعة كبيرة",en:"Warm air mass moves very fast"},{ar:"لا تتحرك كتلتا الهواء الدافئ والبارد",en:"Neither warm nor cold air mass moves"},{ar:"يتساقط المطر لفترة طويلة",en:"Rain falls for a long period"},{ar:"تلتقي كتلتان من الهواء البارد",en:"Two cold air masses meet"}], ans:1 },
+
+{ lesson:"الدرس ١٠ — كتل الهواء والجبهات الهوائية", lessonEn:"Lesson 10 — Air Masses & Fronts",
+  ar:"الجبهة الباردة تُسبب عادةً:",
+  en:"A cold front typically causes:",
+  opts:[{ar:"طقساً دافئاً ومشمساً لفترة طويلة",en:"Long warm sunny weather"},{ar:"عواصف سريعة وأمطاراً غزيرة",en:"Quick storms and heavy rain"},{ar:"ثلوجاً بدون أمطار",en:"Snow without rain"},{ar:"جفافاً تاماً",en:"Complete drought"}], ans:1 },
+
+/* ══ L11 Geosphere ══ */
+{ lesson:"الدرس ١١ — الغلاف الصخري", lessonEn:"Lesson 11 — Geosphere",
+  ar:"الطبقة الخارجية لكوكب الأرض تُسمى:",
+  en:"The outermost layer of Earth is called:",
+  opts:[{ar:"المنطقة",en:"Mantle"},{ar:"اللب الداخلي",en:"Inner core"},{ar:"القشرة",en:"Crust"},{ar:"اللب الخارجي",en:"Outer core"}], ans:2 },
+
+{ lesson:"الدرس ١١ — الغلاف الصخري", lessonEn:"Lesson 11 — Geosphere",
+  ar:"تآكل الصخور وتفتتها يُسمى:",
+  en:"The breaking down of rocks is called:",
+  opts:[{ar:"التعرية",en:"Erosion"},{ar:"التجوية",en:"Weathering"},{ar:"الانزلاق الأرضي",en:"Landslide"},{ar:"التحلل",en:"Decomposition"}], ans:1 },
+
+{ lesson:"الدرس ١١ — الغلاف الصخري", lessonEn:"Lesson 11 — Geosphere",
+  ar:"نقل المواد المفتتة بفعل الماء أو الرياح يُسمى:",
+  en:"The movement of broken-down rock material by water or wind is called:",
+  opts:[{ar:"التجوية",en:"Weathering"},{ar:"التعرية",en:"Erosion"},{ar:"الطمر",en:"Burial"},{ar:"الانزلاق الأرضي",en:"Landslide"}], ans:1 },
+
+/* ══ L12 Islands ══ */
+{ lesson:"الدرس ١٢ — تشكّل الجزر", lessonEn:"Lesson 12 — Island Building",
+  ar:"البقعة الساخنة (hot spot) في قشرة الأرض هي:",
+  en:"A hot spot in Earth's crust is:",
+  opts:[{ar:"منطقة باردة تحت المحيط",en:"A cold zone beneath the ocean"},{ar:"منطقة يتصاعد منها الصهير من الوشاح",en:"An area where magma rises from the mantle"},{ar:"منطقة تتحرك فيها الألواح بسرعة",en:"An area where plates move quickly"},{ar:"جزيرة كبيرة في المحيط",en:"A large island in the ocean"}], ans:1 },
+
+{ lesson:"الدرس ١٢ — تشكّل الجزر", lessonEn:"Lesson 12 — Island Building",
+  ar:"بناءً على مخطط جزر هاواي، كيف تتشكل سلسلة الجزر؟",
+  en:"Based on the Hawaiian Islands hotspot diagram, how does a chain of islands form?",
+  opts:[{ar:"تتصادم الألواح وترتفع",en:"Plates collide and rise"},{ar:"تتحرك الصفيحة المحيطية فوق البقعة الساخنة مع مرور الوقت",en:"The ocean plate moves over the hot spot over time"},{ar:"تتحرك الجزر القديمة نحو البقعة الساخنة",en:"Old islands move toward the hot spot"},{ar:"تنشأ الجزر بسبب الزلازل فقط",en:"Islands form only due to earthquakes"}], ans:1 },
+
+/* ══ L13 Soil ══ */
+{ lesson:"الدرس ١٣ — تربة الأرض", lessonEn:"Lesson 13 — Earth's Soil",
+  ar:"الهيوموس هو:",
+  en:"Humus is:",
+  opts:[{ar:"نوع من أنواع الرمل",en:"A type of sand"},{ar:"المادة العضوية المتحللة في التربة",en:"Decomposed organic matter in soil"},{ar:"معدن موجود في الصخور",en:"A mineral found in rocks"},{ar:"نوع من الطين الأبيض",en:"A type of white clay"}], ans:1 },
+
+{ lesson:"الدرس ١٣ — تربة الأرض", lessonEn:"Lesson 13 — Earth's Soil",
+  ar:"أيٌّ من أنواع التربة التالية يحتفظ بأكبر كمية من الماء؟",
+  en:"Which type of soil holds the most water?",
+  opts:[{ar:"الرمل",en:"Sand"},{ar:"الطمي (السيلت)",en:"Silt"},{ar:"الطين",en:"Clay"},{ar:"تربة الصحراء",en:"Desert soil"}], ans:2 },
+
+{ lesson:"الدرس ١٣ — تربة الأرض", lessonEn:"Lesson 13 — Earth's Soil",
+  ar:"التربة ذات القوام المتوسط تُعدّ الأفضل للمحاصيل لأنها:",
+  en:"Medium-textured soil is best for crops because it:",
+  opts:[{ar:"تحتوي على نسبة عالية من الرمل",en:"Has a high sand content"},{ar:"تُوازن بين الاحتفاظ بالماء والهواء",en:"Balances water and air retention"},{ar:"تمنع نمو الجذور",en:"Prevents root growth"},{ar:"تخلو من المعادن",en:"Has no minerals"}], ans:1 },
+
+{ lesson:"الدرس ١٣ — تربة الأرض", lessonEn:"Lesson 13 — Earth's Soil",
+  ar:"التربة تتكوّن جزئياً من خلال:",
+  en:"Soil is partly formed through:",
+  opts:[{ar:"تجمّع مياه الأمطار فقط",en:"Only rainwater collecting"},{ar:"تجوية الصخور وتحلل المواد العضوية",en:"Weathering of rocks and decomposition of organic matter"},{ar:"حركة الألواح التكتونية فقط",en:"Only plate tectonic movement"},{ar:"نشاط البراكين فقط",en:"Only volcano activity"}], ans:1 }
+];
+
+const TOTAL = questions.length;
+let answered = 0;
+const userAnswers = new Array(TOTAL).fill(null);
+
+function buildQuiz() {
+  const main = document.getElementById('quiz-main');
+  const submitWrap = main.querySelector('.submit-wrap');
+  let currentLesson = '';
+
+  questions.forEach((q, qi) => {
+    if (q.lesson !== currentLesson) {
+      currentLesson = q.lesson;
+      const lbl = document.createElement('div');
+      lbl.className = 'lesson-label';
+      lbl.innerHTML = `
+        <div class="num">${q.lesson.match(/(\d+)/)?.[1] ?? '?'}</div>
+        <span class="l-ar">${q.lesson}</span>
+        <span class="l-en">${q.lessonEn}</span>`;
+      main.insertBefore(lbl, submitWrap);
+    }
+
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = `q${qi}`;
+    card.innerHTML = `
+      <div class="q-num">سؤال ${qi+1} &nbsp;·&nbsp; Q${qi+1}</div>
+      <div class="q-bilingual">
+        <div class="q-half ar-half">
+          <span class="lang-tag">العربية</span>
+          <div class="q-text">${q.ar}</div>
+        </div>
+        <div class="q-divider"></div>
+        <div class="q-half en-half">
+          <span class="lang-tag">English</span>
+          <div class="q-text">${q.en}</div>
+        </div>
+      </div>
+      <div class="options" id="opts${qi}"></div>
+      <div id="fb${qi}"></div>`;
+    main.insertBefore(card, submitWrap);
+
+    const optWrap = card.querySelector(`#opts${qi}`);
+    q.opts.forEach((o, oi) => {
+      const btn = document.createElement('button');
+      btn.className = 'opt';
+      btn.dataset.qi = qi; btn.dataset.oi = oi;
+      btn.innerHTML = `
+        <div class="bubble">${String.fromCharCode(65+oi)}</div>
+        <div class="opt-ar-cell">${o.ar}</div>
+        <div class="opt-divider"></div>
+        <div class="opt-en-cell">${o.en}</div>`;
+      btn.addEventListener('click', () => pick(qi, oi));
+      optWrap.appendChild(btn);
+    });
+  });
+}
+
+function pick(qi, oi) {
+  if (userAnswers[qi] !== null) return;
+  answered++;
+  userAnswers[qi] = oi;
+  updateProgress();
+
+  const opts = document.querySelectorAll(`#opts${qi} .opt`);
+  opts.forEach(b => b.classList.add('disabled'));
+  const correct = questions[qi].ans;
+  opts[oi].classList.add(oi === correct ? 'correct' : 'wrong');
+  if (oi !== correct) opts[correct].classList.add('reveal');
+
+  const fb = document.getElementById(`fb${qi}`);
+  fb.innerHTML = oi === correct
+    ? '<span class="feedback-tag ok">✓ إجابة صحيحة — Correct!</span>'
+    : '<span class="feedback-tag err">✗ إجابة خاطئة — Wrong</span>';
+
+  if (answered === TOTAL) document.getElementById('submit-btn').disabled = false;
+}
+
+function updateProgress() {
+  const pct = Math.round(answered / TOTAL * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('prog-text').textContent = `${answered} / ${TOTAL} أُجيب عليه`;
+  document.getElementById('prog-pct').textContent = pct + '%';
+}
+
+document.getElementById('submit-btn').addEventListener('click', () => {
+  let correct = userAnswers.reduce((s,ua,i) => s + (ua === questions[i].ans ? 1 : 0), 0);
+  const wrong = TOTAL - correct;
+  const pct = Math.round(correct / TOTAL * 100);
+
+  document.getElementById('r-correct').textContent = correct;
+  document.getElementById('r-wrong').textContent = wrong;
+  document.getElementById('r-total').textContent = TOTAL;
+  document.getElementById('r-pct').textContent = pct + '%';
+
+  const [medal, msg] =
+    pct >= 90 ? ['🏆','ممتاز! أداء رائع — Excellent!'] :
+    pct >= 75 ? ['🥇','جيد جداً — Very Good!'] :
+    pct >= 60 ? ['🥈','جيد — Good! Keep studying.'] :
+    pct >= 50 ? ['🥉','مقبول — Pass. More revision needed.'] :
+                ['📚','تحتاج إلى مزيد من المراجعة — More practice needed.'];
+  document.getElementById('r-medal').textContent = medal;
+  document.getElementById('r-msg').textContent = msg;
+
+  // lesson breakdown
+  const map = {};
+  questions.forEach((q,i) => {
+    if (!map[q.lesson]) map[q.lesson] = { t:0, c:0 };
+    map[q.lesson].t++;
+    if (userAnswers[i] === q.ans) map[q.lesson].c++;
+  });
+  const bd = document.getElementById('breakdown');
+  bd.innerHTML = '';
+  Object.keys(map).forEach(ln => {
+    const {t,c} = map[ln]; const p = Math.round(c/t*100);
+    const color = p>=75?'#2eab6b':p>=50?'#d4a017':'#c0392b';
+    const short = ln.replace(/الدرس \d+ — /,'');
+    bd.innerHTML += `
+      <div class="breakdown-row">
+        <div class="lname">${short}</div>
+        <div class="breakdown-bar-wrap">
+          <div class="breakdown-bar" style="width:${p}%;background:${color}"></div>
+        </div>
+        <div class="bscore">${c}/${t}</div>
+      </div>`;
+  });
+
+  document.getElementById('results').style.display = 'block';
+  document.getElementById('results').scrollIntoView({behavior:'smooth'});
+  document.getElementById('submit-btn').disabled = true;
+});
+
+document.getElementById('retry-btn').addEventListener('click', () => {
+  userAnswers.fill(null); answered = 0; updateProgress();
+  document.getElementById('results').style.display = 'none';
+  document.getElementById('submit-btn').disabled = true;
+  document.querySelectorAll('.opt').forEach(b => b.classList.remove('correct','wrong','disabled','reveal'));
+  document.querySelectorAll('[id^="fb"]').forEach(el => el.innerHTML = '');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+buildQuiz();
+</script>
+</body>
+</html>
